@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Пётр Кузьмич Попков | Ветеран Великой Отечественной войны</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <!-- Google Fonts: элегантный Serif для заголовков, чистый Sans для текста -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #faf8f5;  /* тёплый, очень светлый фон — не режет глаза */
+            font-family: 'Inter', sans-serif;
+            color: #2c2a28;
+            line-height: 1.55;
+            scroll-behavior: smooth;
+        }
+
+        /* лёгкая зернистость — приятная маленькая деталь */
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            background-image: radial-gradient(rgba(0,0,0,0.015) 1px, transparent 1px);
+            background-size: 28px 28px;
+        }
+
+        .container {
+            max-width: 860px;
+            width: 90%;
+            margin: 0 auto;
+            padding: 4rem 1.5rem 5rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* тонкая линия сверху — элегантный акцент */
+        .hero-line {
+            width: 80px;
+            height: 2px;
+            background: #d4c9bc;
+            margin-bottom: 2rem;
+            transition: width 0.3s ease;
+        }
+
+        .content-card {
+            background: rgba(255, 255, 245, 0.75);
+            border-radius: 32px;
+            padding: 2rem 2rem 2.8rem;
+            box-shadow: 0 15px 35px -12px rgba(0, 0, 0, 0.05), 0 0 0 1px rgba(0,0,0,0.02);
+            transition: all 0.2s ease;
+        }
+
+        h1 {
+            font-family: 'Cormorant Garamond', serif;
+            font-weight: 600;
+            font-size: 3.2rem;
+            letter-spacing: -0.01em;
+            color: #2b2a27;
+            margin-bottom: 0.3rem;
+            line-height: 1.2;
+        }
+
+        .subhead {
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            color: #aa9f90;
+            margin-bottom: 2rem;
+            font-weight: 400;
+            border-left: 2px solid #e2d8ce;
+            padding-left: 1rem;
+        }
+
+        .ornament {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            margin: 1.8rem 0 1.5rem;
+            color: #cbc1b4;
+        }
+        .ornament-line {
+            flex: 1;
+            height: 1px;
+            background: linear-gradient(90deg, #e5dbd0, #d9cec1, #e5dbd0);
+        }
+        .ornament i {
+            font-size: 0.8rem;
+            opacity: 0.7;
+        }
+
+        .bio-text p {
+            margin-bottom: 1.25rem;
+            font-weight: 400;
+            font-size: 1.03rem;
+            color: #3c3a37;
+        }
+
+        .highlight {
+            font-weight: 500;
+            color: #7f6955;
+            border-left: 3px solid #dccfbf;
+            padding-left: 1.2rem;
+            margin: 1.6rem 0;
+            background: rgba(220, 207, 191, 0.1);
+            border-radius: 0 12px 12px 0;
+        }
+
+        .section-title {
+            display: flex;
+            align-items: center;
+            gap: 0.7rem;
+            font-family: 'Cormorant Garamond', serif;
+            font-weight: 600;
+            font-size: 1.7rem;
+            margin: 2rem 0 1rem 0;
+            color: #2b2a27;
+        }
+        .section-title i {
+            font-size: 1.5rem;
+            color: #bba88e;
+            font-weight: 300;
+        }
+
+        .info-list {
+            list-style: none;
+            margin-top: 0.8rem;
+        }
+        .info-list li {
+            margin-bottom: 0.9rem;
+            display: flex;
+            align-items: baseline;
+            gap: 12px;
+        }
+        .info-list li i {
+            width: 1.5rem;
+            color: #b89b7a;
+            font-size: 1rem;
+            margin-top: 0.2rem;
+        }
+
+        .quiet-quote {
+            margin-top: 2.5rem;
+            padding-top: 1.2rem;
+            text-align: center;
+            font-size: 0.85rem;
+            color: #938976;
+            border-top: 1px solid #eae1d7;
+            font-style: italic;
+        }
+
+        @media (max-width: 650px) {
+            .container {
+                padding: 2rem 1rem 3rem;
+            }
+            .content-card {
+                padding: 1.5rem;
+            }
+            h1 {
+                font-size: 2.4rem;
+            }
+            .section-title {
+                font-size: 1.5rem;
+            }
+            .bio-text p {
+                font-size: 0.98rem;
+            }
+        }
+
+        /* красивый скроллбар */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #efebe6;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cfc3b6;
+            border-radius: 8px;
+        }
+
+        .container:hover .hero-line {
+            width: 120px;
+            background: #b9ab99;
+        }
+
+        .small-dot {
+            width: 4px;
+            height: 4px;
+            background: #cfc2b3;
+            border-radius: 50%;
+            display: inline-block;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="hero-line"></div>
+
+    <div class="content-card">
+        <h1>Пётр Кузьмич Попков</h1>
+        <div class="subhead">Фронтовик, освободитель Европы, почётный ветеран</div>
+
+        <div class="bio-text">
+            <p><strong>Пётр Кузьмич Попков</strong> — человек удивительной судьбы: он прошёл Великую Отечественную войну от первых добровольческих дней до победного мая, а после войны связал свою жизнь с казахстанской землёй, где его по сей день окружают забота и уважение.</p>
+        </div>
+
+        <div class="ornament">
+            <div class="ornament-line"></div>
+            <i class="fas fa-feather-alt" style="font-size: 10px;"></i>
+            <div class="small-dot"></div>
+            <div class="ornament-line"></div>
+        </div>
+
+        <!-- Биография -->
+        <div class="section-title">
+            <i class="fas fa-user-circle"></i>
+            <span>Боевой путь</span>
+        </div>
+        <div class="bio-text">
+            <p>Пётр Кузьмич Попков родился 20 июня 1925 года в селе Максимовка Башкирской АССР. В 18 лет ушёл на фронт добровольцем. После краткосрочных курсов был направлен на передовую. Воевал в составе 105-го полка 73-й гвардейской стрелковой дивизии 3-го Украинского фронта под командованием маршала Фёдора Толбухина в звании младшего сержанта. Победу встретил в звании старшины.</p>
+            <ul class="info-list">
+                <li><i class="fas fa-map-marked-alt"></i> <strong>Освобождал:</strong> Польшу, Чехословакию, Югославию, Молдавию, Румынию, Венгрию и Болгарию.</li>
+                <li><i class="fas fa-medal"></i> <strong>Награды:</strong> Орден Красной Звезды, множество медалей и благодарностей командования.</li>
+                <li><i class="fas fa-user-check"></i> <strong>Демобилизация:</strong> 1950 год.</li>
+            </ul>
+        </div>
+
+        <!-- Жизнь в Казахстане -->
+        <div class="section-title">
+            <i class="fas fa-tree"></i>
+            <span>Мирная жизнь в Казахстане</span>
+        </div>
+        <div class="bio-text">
+            <p>В годы освоения целины Пётр Кузьмич вместе с супругой Галиной Евсеевной переехал в Казахстан. С 1963 года жил в совхозе имени Ленина, работал трактористом, затем — в пожарной команде местного хлопкоочистительного завода. На заслуженном отдыхе переехал в город Жетысай.</p>
+            <div class="highlight">
+                <i class="fas fa-heart" style="font-size: 0.8rem; margin-right: 0.6rem;"></i> 
+                Сегодня ветеран живёт в окружении дочери Надежды Петровны. Старшая дочь Татьяна живёт в Новосибирске, младшая Наталья — в Узбекистане.
+            </div>
+        </div>
+
+        <!-- Забота и почёт -->
+        <div class="section-title">
+            <i class="fas fa-hand-sparkles"></i>
+            <span>Внимание и почёт</span>
+        </div>
+        <div class="bio-text">
+            <p>Государство проявляет особую заботу о ветеране. В прошлом году Петру Кузьмичу вручили ключи от нового дома. А в преддверии 80-летия Великой Победы он получил праздничные поздравления от Президента Казахстана и акима Туркестанской области.</p>
+            <ul class="info-list">
+                <li><i class="fas fa-home"></i> <strong>Новое жильё:</strong> вручены ключи от комфортного дома.</li>
+                <li><i class="fas fa-envelope-open-text"></i> <strong>Поздравления:</strong> от первых лиц государства.</li>
+                <li><i class="fas fa-calendar-alt"></i> <strong>80-летие Победы:</strong> особые почести и благодарность.</li>
+            </ul>
+        </div>
+
+        <!-- Тёплое заключение -->
+        <div class="quiet-quote">
+            <i class="fas fa-feather-alt" style="margin-right: 6px; opacity: 0.6;"></i> 
+            Пётр Кузьмич Попков — живая история, пример мужества, скромности и преданности своей земле. Низкий поклон ветерану!
+        </div>
+
+        <!-- Декоративные точки внизу -->
+        <div style="margin-top: 2rem; display: flex; justify-content: center; gap: 8px;">
+            <span style="width: 6px; height: 6px; background: #dad0c4; border-radius: 50%;"></span>
+            <span style="width: 6px; height: 6px; background: #dad0c4; border-radius: 50%;"></span>
+            <span style="width: 20px; height: 1px; background: #dad0c4; margin: 2.5px 0;"></span>
+            <span style="width: 6px; height: 6px; background: #dad0c4; border-radius: 50%;"></span>
+            <span style="width: 6px; height: 6px; background: #dad0c4; border-radius: 50%;"></span>
+        </div>
+    </div>
+</div>
+
+<!-- Плавное появление и лёгкие эффекты -->
+<script>
+    (function() {
+        const card = document.querySelector('.content-card');
+        if(card) {
+            card.style.opacity = '0';
+            card.style.transform = 'translateY(12px)';
+            card.style.transition = 'opacity 0.5s cubic-bezier(0.2, 0.9, 0.4, 1), transform 0.5s ease';
+            window.addEventListener('DOMContentLoaded', () => {
+                setTimeout(() => {
+                    card.style.opacity = '1';
+                    card.style.transform = 'translateY(0)';
+                }, 80);
+            });
+        }
+        // лёгкое изменение фона для блоков highlight
+        const highlights = document.querySelectorAll('.highlight');
+        highlights.forEach(el => {
+            el.addEventListener('mouseenter', () => {
+                el.style.transition = 'all 0.2s';
+                el.style.backgroundColor = 'rgba(220, 207, 191, 0.2)';
+                el.style.borderLeftColor = '#b29678';
+            });
+            el.addEventListener('mouseleave', () => {
+                el.style.backgroundColor = 'rgba(220, 207, 191, 0.1)';
+                el.style.borderLeftColor = '#dccfbf';
+            });
+        });
+    })();
+</script>
+</body>
+</html>
